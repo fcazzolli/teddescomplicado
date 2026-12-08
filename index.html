@@ -129,6 +129,33 @@
   .nav-hamburger { display: none; }
   @media (max-width: 768px) {
     .nav-links { display: none; }
+    .nav-links.aberto {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 8px 24px 24px;
+      background: rgba(13,13,13,0.98);
+      border-top: 1px solid var(--hairline-dk);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.35);
+    }
+    .nav-links.aberto li a {
+      display: block;
+      padding: 14px 0;
+      font-size: 16px;
+      border-bottom: 1px solid var(--hairline-dk);
+    }
+    .nav-links.aberto li:last-child a { border-bottom: none; }
+    .nav-links.aberto .nav-cta {
+      margin-top: 16px;
+      text-align: center;
+      padding: 14px 18px;
+      font-size: 15px !important;
+    }
     .nav-hamburger {
       display: flex;
       flex-direction: column;
@@ -867,6 +894,8 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
   }
+  @media (max-width: 1024px) { .depo-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 680px)  { .depo-grid { grid-template-columns: 1fr; } }
   .depo-card {
     background: #fff;
     border-radius: var(--radius-lg);
@@ -876,7 +905,7 @@
     flex-direction: column;
   }
   .depo-feature {
-    grid-column: span 3;
+    grid-column: 1 / -1;
     background: var(--noite);
     border: none;
     padding: 56px 64px;
@@ -1225,6 +1254,20 @@
     transition: background 0.2s;
   }
   .lightbox-close:hover { background: rgba(255,255,255,0.22); }
+
+  .depo-extra { display: none; }
+  .depo-todos .depo-extra { display: flex; }
+  .btn-ver-mais { background: none; border: 1.5px solid var(--cinza-300); color: var(--texto); font: 600 14px 'Inter', sans-serif; padding: 12px 24px; border-radius: 999px; cursor: pointer; min-height: 44px; transition: border-color .2s, background .2s; }
+  .btn-ver-mais:hover { border-color: var(--texto); background: #fff; }
+
+  /* PARA QUEM — versão compacta */
+  #para-quem { padding: 64px 0 !important; }
+  #para-quem .para-quem-header { margin-bottom: 28px; }
+  #para-quem .para-quem-card { padding: 24px 24px !important; display: flex; flex-direction: column; gap: 6px; }
+  #para-quem .para-quem-card h3 { margin: 0; }
+  #para-quem .para-quem-icon { margin-bottom: 6px; }
+  a.para-quem-card:hover { border-color: rgba(255,255,255,0.25); }
+  .para-quem-seta { margin-top: 8px; font-weight: 600; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -1242,15 +1285,14 @@
         </svg>
         <span class="nav-logo-text">TED <span>Descomplicado</span></span>
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="menu-principal">
         <li><a href="#servicos">Serviços</a></li>
         <li><a href="#ferramentas">Ferramentas</a></li>
         <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#depoimentos">Depoimentos</a></li>
         <li><a href="desenvolvimento-individual.html" style="color:var(--amarelo);">Desenvolvimento Individual</a></li>
         <li><a href="#contato" class="nav-cta">Fale conosco</a></li>
       </ul>
-      <button class="nav-hamburger" aria-label="Abrir menu" onclick="toggleMenu()">
+      <button class="nav-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal" onclick="toggleMenu()">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -1416,11 +1458,12 @@
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A6FE3" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
         <h3>Treinamentos</h3>
-        <p>Aprendizado que vira comportamento. Programas práticos e personalizados para atendimento, relacionamento interpessoal, comportamento e cultura organizacional.</p>
+        <p>Aprendizado que vira comportamento. Programas práticos e personalizados de vendas, comunicação, atendimento e cultura organizacional, com método e indicador pra medir resultado.</p>
         <div class="servico-tag-list">
+          <span class="servico-tag" style="background:#EBF0FD;color:#1E3FA0;">Vendas</span>
+          <span class="servico-tag" style="background:#EBF0FD;color:#1E3FA0;">Comunicação</span>
           <span class="servico-tag" style="background:#EBF0FD;color:#1E3FA0;">Atendimento</span>
-          <span class="servico-tag" style="background:#EBF0FD;color:#1E3FA0;">Comportamental</span>
-          <span class="servico-tag" style="background:#EBF0FD;color:#1E3FA0;">Relacionamento</span>
+          <span class="servico-tag" style="background:#EBF0FD;color:#1E3FA0;">Feedback</span>
         </div>
         <a href="#contato" class="btn-card" style="color:#1E3FA0;border-color:#4A6FE3;">
           Para minha empresa
@@ -1498,30 +1541,33 @@
   <div class="container">
     <div class="para-quem-header reveal">
       <p class="section-eyebrow" style="color:var(--amarelo);">Para quem é</p>
-      <h2 class="section-title" style="color:#fff;">Para quem é o <em style="color:var(--amarelo);">TED Descomplicado</em></h2>
+      <h2 class="section-title" style="color:#fff;font-size:clamp(26px,3vw,36px);">Escolha o <em style="color:var(--amarelo);">seu caminho</em></h2>
     </div>
     <div class="para-quem-grid">
-      <div class="para-quem-card reveal">
+      <a href="#servicos" class="para-quem-card reveal">
         <div class="para-quem-icon" style="background:rgba(74,111,227,0.15);">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A6FE3" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
         </div>
         <h3>Para empresas</h3>
-        <p>Treinamentos, palestras e programas de liderança customizados para o seu negócio. Do diagnóstico à execução, com método e acompanhamento.</p>
-      </div>
-      <div class="para-quem-card reveal" style="transition-delay:0.1s;">
+        <p>Treinamentos, palestras e trilhas de liderança sob medida.</p>
+        <span class="para-quem-seta" style="color:#7C9BF0;">Ver serviços →</span>
+      </a>
+      <a href="#contato" class="para-quem-card reveal" style="transition-delay:0.1s;">
         <div class="para-quem-icon" style="background:rgba(76,175,114,0.15);">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4CAF72" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
         <h3>Para grupos</h3>
-        <p>Workshops e dinâmicas para times, turmas e equipes em formação. Aprendizado coletivo que gera conexão e resultado junto.</p>
-      </div>
-      <div class="para-quem-card reveal" style="transition-delay:0.2s;">
+        <p>Workshops e dinâmicas para times e turmas em formação.</p>
+        <span class="para-quem-seta" style="color:var(--verde);">Pedir proposta →</span>
+      </a>
+      <a href="desenvolvimento-individual.html" class="para-quem-card reveal" style="transition-delay:0.2s;">
         <div class="para-quem-icon" style="background:rgba(245,200,66,0.15);">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </div>
         <h3>Para você</h3>
-        <p>Sessão individual de mentoria e autoconhecimento para quem quer crescer no próprio ritmo, com clareza e intenção.</p>
-      </div>
+        <p>Desenvolvimento individual: metas, carreira, comunicação e vendas. 1ª sessão gratuita.</p>
+        <span class="para-quem-seta" style="color:var(--amarelo);">Conhecer →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1674,7 +1720,7 @@
         </div>
       </article>
 
-      <article class="depo-card reveal" style="transition-delay:0.3s;">
+      <article class="depo-card depo-extra reveal" style="transition-delay:0.3s;">
         <div class="depo-stars" aria-label="5 estrelas">★★★★★</div>
         <blockquote class="depo-text">
           "Você consegue passar um cenário que cada um se identifique e entenda com clareza a informação que deseja passar. Um dos pontos principais são os pontos de conexão que você cria com cada liderado."
@@ -1688,7 +1734,7 @@
         </div>
       </article>
 
-      <article class="depo-card reveal" style="transition-delay:0.4s;">
+      <article class="depo-card depo-extra reveal" style="transition-delay:0.4s;">
         <div class="depo-stars" aria-label="5 estrelas">★★★★★</div>
         <blockquote class="depo-text">
           "O Fernando realizou um treinamento de líderes na empresa. Destaco a didática, dinamismo, material e conhecimento do conteúdo. Pontos muito positivos que fizeram toda a diferença."
@@ -1702,7 +1748,7 @@
         </div>
       </article>
 
-      <article class="depo-card reveal" style="transition-delay:0.5s;">
+      <article class="depo-card depo-extra reveal" style="transition-delay:0.5s;">
         <div class="depo-stars" aria-label="5 estrelas">★★★★★</div>
         <blockquote class="depo-text">
           "Treinamento dinâmico e interativo — percebi que todos os colegas estavam participativos, inclusive os mais tímidos. Seguindo dessa maneira, conseguirá atingir todos os públicos."
@@ -1716,6 +1762,9 @@
         </div>
       </article>
 
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <button type="button" class="btn-ver-mais" aria-expanded="false" onclick="this.closest('section').classList.add('depo-todos');this.setAttribute('aria-expanded','true');this.remove();">Ver mais depoimentos</button>
     </div>
   </div>
 </section>
@@ -1739,21 +1788,7 @@
 </section>
 
 <!-- CTA FINAL -->
-<section id="cta-final" aria-label="Call to action final">
-  <div class="cta-bg" aria-hidden="true"></div>
-  <div class="container">
-    <div class="cta-inner reveal">
-      <h2 class="cta-title">Pronto para desenvolver<br><em>os líderes da sua empresa?</em></h2>
-      <p class="cta-sub">Conte como está o seu time hoje e vamos juntos desenhar o próximo passo.</p>
-      <div class="cta-actions">
-        <a href="https://wa.me/5511993388892?text=Ol%C3%A1%2C%20vim%20pelo%20site%20TED%20Descomplicado%20e%20gostaria%20de%20conversar!" target="_blank" rel="noopener noreferrer" class="btn-wpp" aria-label="Fale conosco pelo WhatsApp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Fale conosco pelo WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- CONTATO / FORMULÁRIO -->
 <section id="contato" aria-label="Formulário de contato">
@@ -1761,17 +1796,19 @@
     <div class="contato-inner">
       <div class="contato-content reveal">
         <p class="section-eyebrow">Para líderes de RH e gestores</p>
-        <h2>Treinamentos<br><em>personalizados</em><br>e direto ao ponto.</h2>
-        <p>Do treinamento de líderes à formação de novas lideranças — desenhamos programas para a realidade da sua empresa, não conteúdo enlatado que todo mundo já viu.</p>
-        <p>Treinamentos corporativos, palestras, academia de novos líderes e sessões individuais. Tudo com foco em resultados tangíveis para o seu negócio.</p>
+        <h2>Pronto pra desenvolver<br><em>o seu time?</em></h2>
+        <p>Conte como está o seu time hoje. A gente desenha o programa pra realidade da sua empresa, não conteúdo enlatado que todo mundo já viu.</p>
         <ul class="contato-lista" aria-label="Diferenciais">
           <li><span class="check" aria-hidden="true">✓</span>Diagnóstico e imersão no cenário da sua empresa</li>
-          <li><span class="check" aria-hidden="true">✓</span>Conteúdo 100% personalizado para cada situação</li>
-          <li><span class="check" aria-hidden="true">✓</span>Ferramentas próprias de diagnóstico comportamental</li>
-          <li><span class="check" aria-hidden="true">✓</span>Neuroeducação como base — potencializando o aprendizado</li>
+          <li><span class="check" aria-hidden="true">✓</span>Conteúdo 100% personalizado, com ferramentas próprias</li>
+          <li><span class="check" aria-hidden="true">✓</span>Neuroeducação como base do aprendizado</li>
           <li><span class="check" aria-hidden="true">✓</span>Presencial ou online (Teams, Meet ou Zoom)</li>
-          <li><span class="check" aria-hidden="true">✓</span>Turmas de novos líderes, gestores e equipes corporativas</li>
         </ul>
+        <p style="margin-top:24px;font-size:14px;opacity:.75;">Prefere conversar direto?</p>
+        <div style="margin-top:10px;"><a href="https://wa.me/5511993388892?text=Ol%C3%A1%2C%20vim%20pelo%20site%20TED%20Descomplicado%20e%20gostaria%20de%20conversar!" target="_blank" rel="noopener noreferrer" class="btn-wpp" aria-label="Chamar no WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chamar no WhatsApp
+        </a></div>
       </div>
       <div class="empresas-form reveal" style="transition-delay:0.15s;">
         <h3>Solicitar proposta</h3>
@@ -1795,6 +1832,7 @@
               <option value="">Selecione…</option>
               <option>Palestra para evento</option>
               <option>Treinamento corporativo</option>
+              <option>Treinamento de vendas ou comunicação</option>
               <option>Academia de Novos Líderes</option>
               <option>Sessão individual de mentoria</option>
               <option>Programa de desenvolvimento completo</option>
@@ -1865,10 +1903,16 @@
   }, { passive: true });
 
   // Hamburger menu
-  function toggleMenu() {
+  function toggleMenu(forcarFechar) {
     const links = document.querySelector('.nav-links');
-    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    const btn = document.querySelector('.nav-hamburger');
+    const abrir = forcarFechar ? false : !links.classList.contains('aberto');
+    links.classList.toggle('aberto', abrir);
+    btn.setAttribute('aria-expanded', abrir);
+    btn.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
   }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => toggleMenu(true)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(true); });
 
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');

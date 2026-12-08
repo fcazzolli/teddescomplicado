@@ -37,7 +37,7 @@
   .nav-logo-text{font-size:17px;font-weight:700;color:#fff}
   .nav-logo-text span{font-weight:300}
   .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
-  .nav-links a{font-size:14px;color:rgba(255,255,255,.7);transition:color .2s}
+  .nav-links a{font-size:14px;color:rgba(255,255,255,.75);transition:color .2s;white-space:nowrap}
   .nav-links a:hover,.nav-links a.ativo{color:#fff}
   .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-radius:var(--radius-sm);transition:transform .15s,opacity .2s}
   .btn:hover{transform:translateY(-1px);opacity:.92}
@@ -54,7 +54,7 @@
   .hero h1 .serif-light{color:var(--amarelo)}
   .hero p{font-size:19px;color:rgba(255,255,255,.72);max-width:620px;margin-bottom:40px}
   .hero-ctas{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
-  .hero-nota{margin-top:28px;font-size:13px;color:rgba(255,255,255,.45)}
+  .hero-nota{margin-top:28px;font-size:14px;color:rgba(255,255,255,.68)}
 
   /* DORES */
   .dores-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:48px}
@@ -124,6 +124,38 @@
 
   .zap-flutuante{position:fixed;right:22px;bottom:22px;z-index:90;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .zap-flutuante svg{width:28px;height:28px}
+  /* DEPOIMENTOS */
+  .depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px}
+  .depo{background:#fff;border:1px solid var(--hairline);border-radius:var(--radius-md);padding:28px;display:flex;flex-direction:column;gap:18px}
+  .depo blockquote{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:18px;line-height:1.5;color:var(--texto)}
+  .depo .quem{display:flex;align-items:center;gap:12px;margin-top:auto}
+  .depo .ini{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--noite)}
+  .depo .nome{font-weight:600;font-size:14px;line-height:1.3}
+  .depo .cargo{font-size:13px;color:var(--cinza-500)}
+  .estrelas{color:#B8860B;letter-spacing:2px;font-size:14px}
+
+  /* ACESSIBILIDADE */
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
+  .hero a:focus-visible,.cta-final a:focus-visible,nav a:focus-visible{outline-color:var(--amarelo)}
+  summary{min-height:44px;align-items:center}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  @media(max-width:640px){
+    section{padding:72px 0}
+    .hero{padding:80px 0 72px}
+    .hero p{font-size:17px}
+    .hero-ctas{flex-direction:column;align-items:stretch;gap:8px}
+    .hero-ctas .btn{justify-content:center}
+    .btn-ghost{align-self:center}
+  }
+  /* FOCOS */
+  .focos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:48px}
+  .foco{border-radius:var(--radius-lg);padding:40px 36px;color:#fff;display:flex;flex-direction:column;gap:14px}
+  .foco h3{font-family:'Fraunces',serif;font-weight:900;font-size:30px;line-height:1.1}
+  .foco p{color:rgba(255,255,255,.82);font-size:16px}
+  .foco ul{list-style:none;display:grid;gap:8px;margin-top:4px}
+  .foco li{font-size:15px;padding-left:22px;position:relative}
+  .foco li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:3px;background:var(--amarelo)}
+  .foco a{margin-top:auto;align-self:flex-start;font-weight:600;font-size:15px;border-bottom:2px solid var(--amarelo);padding:6px 0}
 </style>
 </head>
 <body>
@@ -217,8 +249,31 @@
       <div class="tema"><b>Decisões</b> · ficar ou mudar, sim ou não</div>
       <div class="tema"><b>Autoconfiança</b> · crenças que travam</div>
       <div class="tema"><b>Equilíbrio</b> · trabalho, família, saúde</div>
-      <div class="tema"><b>Comunicação</b> · conversas difíceis, se posicionar</div>
+      <div class="tema"><b>Comunicação</b> · falar em público, se posicionar</div>
+      <div class="tema"><b>Vendas</b> · bater meta, lidar com o "não"</div>
       <div class="tema"><b>Propósito</b> · o que faz sentido pra você</div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="focos-titulo">
+  <div class="container">
+    <div class="eyebrow">Em destaque</div>
+    <h2 class="display" id="focos-titulo">Comunicação e vendas <span class="serif-light">se treinam.</span></h2>
+    <p class="lead">Não é dom. Vender e se comunicar bem são habilidades com método, e dá pra medir a evolução semana a semana.</p>
+    <div class="focos-grid">
+      <article class="foco" style="background:var(--azul)">
+        <h3>Comunicação</h3>
+        <p>Pra quem trava na hora de falar, não consegue se posicionar ou evita a conversa que precisa ter.</p>
+        <ul><li>Falar em público e em reuniões</li><li>Dar e receber feedback</li><li>Conversas difíceis sem briga</li></ul>
+        <a href="https://wa.me/5511993388892?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20de%20Desenvolvimento%20Individual%20e%20quero%20trabalhar%20minha%20comunica%C3%A7%C3%A3o!" target="_blank" rel="noopener">Quero trabalhar minha comunicação</a>
+      </article>
+      <article class="foco" style="background:var(--noite)">
+        <h3>Vendas e metas</h3>
+        <p>Pra quem vive de resultado: vendedor, autônomo, corretor, quem tem o próprio negócio.</p>
+        <ul><li>Bater meta com constância, não com sorte</li><li>Lidar com o "não" sem desanimar</li><li>Organizar a rotina comercial</li></ul>
+        <a href="https://wa.me/5511993388892?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20de%20Desenvolvimento%20Individual%20e%20quero%20melhorar%20meus%20resultados%20em%20vendas!" target="_blank" rel="noopener">Quero vender mais</a>
+      </article>
     </div>
   </div>
 </section>
@@ -244,6 +299,31 @@
       <h2 class="display" style="font-size:clamp(30px,3.6vw,42px)">Fernando Cazzolli</h2>
       <p class="lead">Especialista em desenvolvimento humano e organizacional, com mais de 12 anos trabalhando com pessoas e mais de 400 líderes desenvolvidos em empresas de logística, indústria, seguros, energia e BPO. Formação em coaching, com base em neuroeducação e psicologia positiva.</p>
       <blockquote>"Não treino conteúdo. Desenvolvo pessoas."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos" aria-labelledby="depo-titulo">
+  <div class="container">
+    <div class="eyebrow">Quem já aprendeu comigo</div>
+    <h2 class="display" id="depo-titulo">O que as pessoas levam <span class="serif-light">pra vida.</span></h2>
+    <p class="lead">Depoimentos de quem participou dos meus treinamentos e programas de desenvolvimento.</p>
+    <div class="depo-grid">
+      <figure class="depo">
+        <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>"Não só o conhecimento passado, mas principalmente os seus conselhos para o meu crescimento profissional e pessoal, vou levar para a vida."</blockquote>
+        <figcaption class="quem"><span class="ini" style="background:var(--amarelo)" aria-hidden="true">BM</span><span><span class="nome">Beatriz de Sousa Miranda</span><br><span class="cargo">Analista de Seguro Pleno · SIS Serviços</span></span></figcaption>
+      </figure>
+      <figure class="depo">
+        <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>"Você consegue passar um cenário que cada um se identifique e entenda com clareza a informação que deseja passar."</blockquote>
+        <figcaption class="quem"><span class="ini" style="background:var(--verde)" aria-hidden="true">SF</span><span><span class="nome">Sara Farias Ferreira Lima</span><br><span class="cargo">Social Media · SIS Soluções</span></span></figcaption>
+      </figure>
+      <figure class="depo">
+        <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>"Nos ajuda a ter uma visão de trabalho de futuro maior e melhor. Completo em todos os sentidos."</blockquote>
+        <figcaption class="quem"><span class="ini" style="background:#C9D6F8" aria-hidden="true">SS</span><span><span class="nome">Stefane Milene Andrade dos Santos</span><br><span class="cargo">Analista Pleno de Seguros · SIS Soluções Integradas</span></span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
